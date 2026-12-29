@@ -20,6 +20,7 @@ function weightedPick(array) {
     return array[array.length - 1];
 }
 
+   function randomPick(array) {
     return array[Math.floor(Math.random() * array.length)];
 }
 
@@ -141,12 +142,33 @@ if (coat.blackPaws) {
 }
 
 const paws = weightedPick(pawOptions);
-    const coat = randomPick(coatColors);
-    const eyes = randomPick(eyeColors);
-    const pattern = randomPick(patterns);
 
-    const whiteChin = Math.random() < 0.3;
-    const whitePaws = Math.random() < 0.3;
+    // 尾尖顏色選項
+    const tailOptions = [
+        {
+            name: "原色",
+            color: coat.base,
+            weight: 8
+        }
+    ];
+    
+    if (coat.specialTail === "black") {
+        tailOptions.push({
+            name: "黑色",
+            color: "#302b28",
+            weight: 2
+        });
+    }
+    
+    if (coat.specialTail === "white") {
+        tailOptions.push({
+            name: "白色",
+            color: "#fffaf3",
+            weight: 2
+        });
+    }
+    
+    const tail = weightedPick(tailOptions);
 
     const cat = document.createElement("div");
     cat.className = "cat";
@@ -253,63 +275,4 @@ const paws = weightedPick(pawOptions);
 }
 
 for (let i = 0; i < 500; i++) {
-    createCat();
-}
-// 隨機決定虎斑外觀
-const coat = weightedPick(coatColors);
-const eyes = randomPick(eyeColors);
-const pattern = weightedPick(patterns);
 
-// 下巴顏色
-const chin = weightedPick([
-    { name: "原色", color: coat.base, weight: 5 },
-    { name: "白色", color: "#fffaf3", weight: 3 },
-    { name: "奶油色", color: "#f0dfba", weight: 2 }
-]);
-
-// 襪子顏色
-const pawOptions = [
-    { name: "原色", color: coat.base, weight: 7 },
-    { name: "白色", color: "#fffaf3", weight: 3 }
-];
-
-// 只有特定毛色可以生成黑襪子
-if (coat.blackPaws) {
-    pawOptions.push({
-        name: "黑色",
-        color: "#302b28",
-        weight: 3
-    });
-}
-
-const paws = weightedPick(pawOptions);
-
-
-// 尾尖顏色選項
-const tailOptions = [
-    {
-        name: "原色",
-        color: coat.base,
-        weight: 8
-    }
-];
-
-if (coat.specialTail === "black") {
-    tailOptions.push({
-        name: "黑色",
-        color: "#302b28",
-        weight: 2
-    });
-}
-
-if (coat.specialTail === "white") {
-    tailOptions.push({
-        name: "白色",
-        color: "#fffaf3",
-        weight: 2
-    });
-}
-
-const tail = weightedPick(tailOptions);
-
-);
