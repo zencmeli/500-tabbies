@@ -2,6 +2,7 @@
 const catArea = document.getElementById("cat-area");
 
 // 隨機選取陣列中的一個項目
+
 function weightedPick(array) {
     const totalWeight = array.reduce(
         (sum, item) => sum + item.weight, 0
@@ -19,6 +20,7 @@ function weightedPick(array) {
 
     return array[array.length - 1];
 }
+
     
     function randomPick(array) {
         return array[Math.floor(Math.random() * array.length)];
