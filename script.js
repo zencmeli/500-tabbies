@@ -20,12 +20,15 @@ function weightedPick(array) {
     return array[array.length - 1];
 }
 
-   function randomPick(array) {
-    return array[Math.floor(Math.random() * array.length)];
-}
+    function weightedPick(array) {
+        // 加權亂數的程式碼
+    }
+    
+    function randomPick(array) {
+        return array[Math.floor(Math.random() * array.length)];
+    }
 
 // 毛色組合
-
 const coatColors = [
     {
         name: "奶油色",
