@@ -24,45 +24,50 @@ function weightedPick(array) {
 }
 
 // 毛色組合
+
 const coatColors = [
     {
         name: "奶油色",
         base: "#eddbc0",
         stripe: "#c5a47c",
         weight: 1,
-        blackPaws: false
+        blackPaws: false,
+        specialTail: "white"
     },
     {
         name: "銀灰色",
         base: "#b5b5b5",
         stripe: "#626262",
         weight: 1,
-        blackPaws: false
+        blackPaws: true,
+        specialTail: "black"
     },
     {
         name: "橘色",
         base: "#e5ae68",
         stripe: "#b66b30",
         weight: 2,
-        blackPaws: false
+        blackPaws: false,
+        specialTail: "white"
     },
     {
         name: "棕色",
         base: "#b49a7e",
         stripe: "#665344",
         weight: 2,
-        blackPaws: true
+        blackPaws: true,
+        specialTail: "black"
     },
     {
         name: "深棕色",
         base: "#8c7560",
         stripe: "#45372c",
         weight: 3,
-        blackPaws: true
+        blackPaws: true,
+        specialTail: "black"
     }
 ];
 
-];
 
 // 眼睛顏色
 const eyeColors = [
@@ -149,19 +154,27 @@ const paws = weightedPick(pawOptions);
     cat.innerHTML = `
         <svg viewBox="0 0 120 120">
 
-            <!-- 尾巴 -->
+            
+            <!-- 尾巴底色 -->
             <path d="M85 95 Q120 105 108 65"
                 fill="none"
                 stroke="${coat.base}"
                 stroke-width="12"
                 stroke-linecap="round"/>
-
-            <!-- 尾巴條紋 -->
+            
+            <!-- 尾巴環紋 -->
             <path d="M98 94 L105 101
-                     M106 82 L116 84
-                     M103 70 L113 68"
+                     M106 82 L116 84"
                 stroke="${coat.stripe}"
                 stroke-width="4"/>
+            
+            <!-- 尾尖 -->
+            <path d="M110.16 71.22 Q109.44 69.8 108 65"
+                fill="none"
+                stroke="${tail.color}"
+                stroke-width="12"
+                stroke-linecap="round"/>
+
 
             <!-- 身體 -->
             <ellipse cx="60" cy="83"
@@ -239,7 +252,9 @@ const paws = weightedPick(pawOptions);
     catArea.appendChild(cat);
 }
 
-createCat(
+for (let i = 0; i < 500; i++) {
+    createCat();
+}
 // 隨機決定虎斑外觀
 const coat = weightedPick(coatColors);
 const eyes = randomPick(eyeColors);
@@ -268,4 +283,33 @@ if (coat.blackPaws) {
 }
 
 const paws = weightedPick(pawOptions);
+
+
+// 尾尖顏色選項
+const tailOptions = [
+    {
+        name: "原色",
+        color: coat.base,
+        weight: 8
+    }
+];
+
+if (coat.specialTail === "black") {
+    tailOptions.push({
+        name: "黑色",
+        color: "#302b28",
+        weight: 2
+    });
+}
+
+if (coat.specialTail === "white") {
+    tailOptions.push({
+        name: "白色",
+        color: "#fffaf3",
+        weight: 2
+    });
+}
+
+const tail = weightedPick(tailOptions);
+
 );
