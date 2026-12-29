@@ -15,11 +15,6 @@ header {
     border-bottom: 1px solid #dddddd;
 }
 
-h1 {
-    margin: 0;
-    font-size: 24px;
-}
-
 #cat-area {
     display: flex;
     flex-wrap: wrap;
