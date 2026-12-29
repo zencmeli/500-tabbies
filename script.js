@@ -271,11 +271,13 @@ const paws = weightedPick(pawOptions);
                 rx="13" ry="7"
                 fill="${paws.color}"/>
 
-        </svg>
+              </svg>
     `;
 
     catArea.appendChild(cat);
 }
 
 for (let i = 0; i < 500; i++) {
+    createCat();
+}
 
