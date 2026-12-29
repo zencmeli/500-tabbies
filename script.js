@@ -19,10 +19,6 @@ function weightedPick(array) {
 
     return array[array.length - 1];
 }
-
-    function weightedPick(array) {
-        // 加權亂數的程式碼
-    }
     
     function randomPick(array) {
         return array[Math.floor(Math.random() * array.length)];
